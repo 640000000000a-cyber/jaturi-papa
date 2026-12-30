@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>아빠 앱</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아빠 앱">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#26222b" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#26222b);--dot:light-dark(#ffe9c9,#383240);--ink:light-dark(#43302b,#fdf0ee);--mute:light-dark(#75605a,#cdb8b6);--soft:light-dark(#fff4e0,#3b3542);--line:light-dark(#e3cfca,#6b5660);--red:light-dark(#c4122f,#ff9aa8);--f:"Jua","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg) radial-gradient(var(--dot) 3px,transparent 3.5px) 0 0/26px 26px;color:var(--ink);font:17px/1.45 var(--f);font-synthesis:none;word-break:keep-all;overflow-x:clip}
+.pad{padding-left:max(clamp(16px,2.6vw,36px),env(safe-area-inset-left));padding-right:max(clamp(16px,2.6vw,36px),env(safe-area-inset-right))}
+h1,h2,h3,b{font-weight:400}h1,h2,h3{line-height:1.15;margin:0}h1{font-size:clamp(30px,3.4vw,42px)}h2{font-size:25px}h3{font-size:19px}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid light-dark(#0a55d6,#8ab8ff);outline-offset:2px}
+input,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:16px;background:var(--bg);padding:8px 14px;font-size:17px}
+::placeholder{color:var(--mute);opacity:1}
+.btn{min-height:46px;padding:8px 20px;border-radius:23px;background:var(--ink);color:var(--bg);white-space:nowrap}.btn.q{background:var(--bg);color:inherit;box-shadow:inset 0 0 0 2px var(--line)}.btn:disabled{opacity:.55;cursor:default}
+header{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:14px}
+.top{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap}.top p{color:var(--mute);margin-inline-end:auto}
+#me{min-height:44px;max-width:9em;padding:0 18px;border-radius:22px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--soft);border-radius:22px;padding:12px 16px;margin-top:12px}.note p{flex:1 1 240px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:42px 20px;padding-top:40px;padding-bottom:10px;color:#43302b;color-scheme:light;--line:#d9c4be;--bg:#fff;--ink:#43302b;--mute:#6a544e}main[hidden]{display:none}
+main :focus-visible{outline-color:#0a55d6}
+section,.kd{position:relative;padding:18px 18px 20px;border-radius:28px}#cmp{background:var(--cm,#ffe680);align-self:start}#sent{background:#dccfff;grid-area:1/2/3/3}
+#kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:40px 16px}
+.mc{position:absolute;right:22px;top:-49px;width:64px;pointer-events:none;overflow:visible}
+.kd{background:var(--k);display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end;align-content:start}.kd>*{grid-column:1}.kd h2{margin-bottom:8px}.kd .n{font-size:40px;line-height:1.05}.kd .n small{font-size:20px}.kd p{font-size:16px;line-height:1.35}.kd svg.tr{width:84px;height:84px;grid-area:1/2/5/3}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:46px;padding:4px 17px;border-radius:23px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);text-align:start}.chips [aria-pressed=true]{background:#43302b;color:#fff;box-shadow:none}
+#cmp h2+*{margin-top:12px}#cmp h3{margin:18px 0 8px}#qk button{box-shadow:inset 0 0 0 2px #43302b}#qk button:active{background:#ffd3e0}
+#wf{display:grid;gap:10px}#wt{min-height:96px;border:2.5px solid #43302b;border-radius:22px;padding:12px 16px;font-size:18px;resize:vertical}#wf .btn{min-height:54px;border-radius:27px;font-size:19px;background:#ff8fb3;color:#43302b;box-shadow:inset 0 0 0 2.5px #43302b;white-space:normal}
+#er{color:#a50f27}#er:empty{display:none}
+#sent ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#sent li{background:#fff;border-radius:20px;padding:12px 16px}#sent li>p{font-size:18px;overflow-wrap:anywhere;white-space:pre-wrap}
+.mt{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:6px;font-size:15.5px;color:var(--mute)}.mt span{display:inline-flex;gap:4px;align-items:center}.mt .y{color:#1c6b3a}.mt button{margin-inline-start:auto;min-height:44px;padding:0 10px;color:var(--mute);text-decoration:underline}.mt button.s{color:#a50f27}.fmt{width:19px;height:19px;flex:none}
+#more{margin-top:12px}.no{margin-top:12px}
+@media(min-width:821px){#sent ul{max-height:max(320px,calc(100dvh - 270px));overflow:auto;border-radius:20px;scrollbar-width:thin;scrollbar-color:#a48fd6 transparent}}
+footer{color:var(--mute);font-size:15px;padding-block:14px max(14px,env(safe-area-inset-bottom))}.warn{color:var(--red)}
+#toast{position:fixed;inset:auto 16px max(18px,env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:#43302b;color:#fff;border-radius:26px;padding:6px 10px 6px 20px;display:flex;gap:12px;align-items:center;min-height:52px;z-index:5;box-shadow:0 0 0 2px #fff}#toast[hidden]{display:none}#toast button{min-height:44px;padding:0 12px;text-decoration:underline;white-space:nowrap}
+dialog{width:min(420px,calc(100vw - 32px));border:0;border-radius:28px;padding:24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#43302b99}dialog label{display:block;margin-top:14px}dialog label input{margin-top:4px}#dlg .btn{width:100%;margin-top:12px;white-space:normal}dialog p{margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:36px;align-content:start}#sent{grid-area:auto}}
+/* 휴대폰: 두 아이를 나란히 놓아 메시지 칸이 첫 화면에 들어오게 한다 */
+@media(max-width:640px){main{padding-top:32px}h2{font-size:23px}section{padding:14px 14px 16px;border-radius:24px}.top{display:grid;grid-template-columns:minmax(0,1fr) auto}.top p{grid-area:2/1;font-size:15px}#me{grid-area:1/2/3/3}#kids{gap:32px 10px;grid-template-columns:repeat(2,minmax(0,1fr))}.kd:only-child,.kd:last-child:nth-child(odd){grid-column:1/-1}.kd{padding:12px 14px 14px;border-radius:24px;grid-template-columns:1fr}.kd h2{margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kd .n{font-size:34px}.kd p{font-size:15px}.kd svg.tr{width:64px;height:64px;grid-area:auto;margin-top:4px}#qk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#qk button{padding:8px 10px;text-align:center;line-height:1.3;border-radius:20px}.mc{width:50px;top:-38px;right:14px}}
+</style>
+</head>
+<body>
+<header class="pad"><div class="top"><h1 id="ttl">아빠 앱</h1><p id="day"></p><button id="me" data-me aria-haspopup="dialog">로그인</button></div><div id="note"></div></header>
+<main class="pad" id="view" hidden><div id="kids"></div>
+<section id="cmp"><svg class="mc" id="bear" viewBox="0 -14 72 70" aria-hidden="true"></svg><h2>격려 메시지</h2><div class="chips" id="to" role="group" aria-label="받을 사람"></div>
+<h3>눌러서 바로 보내기</h3><div class="chips" id="qk"></div>
+<h3 id="wh">직접 적어 보내기</h3><form id="wf"><textarea id="wt" maxlength="200" aria-labelledby="wh" placeholder="하고 싶은 말을 적으세요"></textarea><button class="btn" id="go">보내기</button></form><p id="er" role="alert"></p></section>
+<section id="sent"></section></main>
+<footer class="pad" id="sync" role="status"></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg" aria-labelledby="dh"></dialog>
+<script>
+/* ---------- 할 일 목록: 할 일 앱과 시간 관리 앱의 메모가 함께 쓰는 부분 ----------
+   계정(가족)마다 따로 둔다. 기기에 먼저 저장하고(jaturi-todo-v1:<계정>), 로그인되어 있으면 서버와 맞춘다. 같은 항목은 나중에 고친 쪽이 남는다.
+   항목: n 글, k 끝냄, d 날짜, o 순서, f 끝낸 날, c 치움(목록에는 없고 통계에만 남음), x 지움, at 고친 시각, y 아직 서버에 안 올림. '_name' 항목은 계정 이름이다
+   아래 키는 공개용이다. 서버의 접근 규칙이 로그인한 본인의 목록만 내준다 */
+const TODO=(()=>{
+  const U='https://xjgkhrxdoixmqnzfphdu.supabase.co',K='sb_publishable__VzpPD2b6GAcS_HNT3kDEg_Wgc7ASi9';
+  const DB='jaturi-todo-v1:',AU='jaturi-todo-auth:',CUR='jaturi-todo-cur',LN='jaturi-todo-link',NM='_name',MAX=500,fs=[],hs=[],errs={};
+  let busy=null,again=false,tm=0,act=Date.now(),n=0,me='',runs=0;
+  const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},rm=k=>{try{localStorage.removeItem(k)}catch(e){}};
+  const load=u=>{const s=rd(DB+u);return s&&s.m&&typeof s.m==='object'?s:{s:0,m:{}}},au=u=>{const a=u?rd(AU+u):null;return a?.uid===u&&u?a:null};
+  const accts=()=>{let k=[];try{k=Object.keys(localStorage)}catch(e){}return k.filter(x=>x.startsWith(AU)).map(x=>x.slice(AU.length)).filter(au).sort((a,b)=>(au(a).on||0)-(au(b).on||0))};
+  const norm=s=>String(s??'').normalize('NFC').replace(/\s+/g,' ').trim(),name=u=>norm(load(u).m[NM]?.n);
+  /* 이름이 같은 계정. 둘 이상이면 누구 것인지 모르므로 잇지 않는다 */
+  const named=s=>norm(s)?accts().filter(u=>load(u).s&&name(u)===norm(s)):[],byName=s=>{const l=named(s);return l.length===1?l[0]:''};
+  const cur=()=>{const l=accts(),c=rd(CUR);return l.includes(c)?c:l[0]||''};
+  const item=v=>({n:String(v?.n??'').trim().slice(0,200),k:v?.k?1:0,d:/^\d{4}-\d\d-\d\d$/.test(v?.d)?v.d:'',o:+v?.o||0,...(v?.k&&/^\d{4}-\d\d-\d\d$/.test(v?.f)?{f:v.f}:{}),...(v?.k&&v?.c?{c:1}:{})}),ymd=t=>{const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+  const list=(u=me)=>Object.entries(load(u).m).filter(([id,v])=>id!==NM&&!v.x&&!v.c&&v.n).map(([id,v])=>({id,n:v.n,k:v.k?1:0,d:v.d||'',o:v.o||0})).sort((a,b)=>a.o-b.o||(a.id<b.id?-1:1));
+  /* 통계용: 치운 것까지 모두. f는 끝낸 날(예전에 끝낸 것은 마지막으로 고친 날) */
+  const past=(u=me)=>Object.entries(load(u).m).filter(([id,v])=>id!==NM&&!v.x&&v.n).map(([id,v])=>({id,n:v.n,k:v.k?1:0,d:v.d||'',f:v.k?v.f||ymd(v.at):'',at:v.at||0})).sort((a,b)=>a.at-b.at);
+  const tell=()=>fs.forEach(f=>{try{f()}catch(e){console.error(e)}});
+  /* 고치기: f 안에서 put(id,{바꿀 값})을 부른다. 지울 때는 {x:1}, 되살릴 때는 {x:0}. 끝낸 것은 {x:1}이면 통계에 남기고 치우며, {x:2}라야 아주 지운다. 치운 것은 1000개, 400일까지 둔다 */
+  function edit(f,u=me){
+    const s=load(u);let hi=0,c=0;for(const k in s.m)hi=Math.max(hi,s.m[k].o||0);
+    f((id,p)=>{const o=s.m[id];hi=Math.max(hi+1,Date.now());const v={n:'',k:0,d:'',o:hi,...o,...p,at:Math.max(Date.now(),(o?.at||0)+1),y:1};
+      if('x' in p){v.c=p.x===1&&v.k?1:0;v.x=p.x&&!v.c?1:0}if(!v.k)v.c=0;v.f=!v.k?'':o?.k?o.f||ymd(o.at):ymd(Date.now());s.m[id]=v;c++});
+    Object.values(s.m).filter(v=>v.c&&!v.x).sort((a,b)=>b.at-a.at).forEach((v,i)=>{if(i>=1000||v.at<Date.now()-3456e7)Object.assign(v,{x:1,c:0,at:Math.max(Date.now(),v.at+1),y:1})});
+    if(!c)return true;const ok=wr(DB+u,s);kick(600);return ok}
+  const setName=(u,s)=>edit(p=>p(NM,{n:norm(s).slice(0,20),x:0}),u);
+  function kick(ms){clearTimeout(tm);tm=setTimeout(sync,ms)}
+  async function api(p,o={},t){
+    const r=await fetch(U+p,{...o,cache:'no-store',signal:AbortSignal.timeout(15000),headers:{apikey:K,...(t?{Authorization:'Bearer '+t}:{}),...(o.body?{'Content-Type':'application/json'}:{}),...o.headers}}),x=await r.text();
+    let j=null;try{j=x?JSON.parse(x):null}catch(e){}
+    if(!r.ok)throw Object.assign(Error(j?.msg||j?.message||'서버 응답 '+r.status),{st:r.status,code:String(j?.error_code||j?.code||'')});
+    return j}
+  const keep=(j,o)=>wr(AU+j.user.id,{uid:j.user.id,email:j.user.email||'',t:j.access_token,r:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000,on:o?.on||Date.now(),gc:o?.gc}),LOST=()=>Object.assign(Error(),{lost:1});
+  async function token(u,force){
+    const a=au(u);if(!a||a.lost)throw LOST();if(!force&&a.exp-6e4>Date.now())return a.t;
+    try{const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:a.r})});if(au(u)?.r!==a.r||j.user.id!==u)throw LOST();keep(j,a);return j.access_token}
+    catch(e){if([400,401,403,404].includes(e.st)){const b=au(u);if(b&&b.r!==a.r&&!b.lost)return b.t;if(b)wr(AU+u,{...b,lost:1});throw LOST()}throw e}}
+  async function call(u,p,o){try{return await api(p,o,await token(u))}catch(e){if(e.st!==401)throw e;return api(p,o,await token(u,1))}}
+  /* 두 창이 동시에 맞추지 않게 한다 */
+  async function lock(f){let ran=0;if(!navigator.locks)return f();try{return await navigator.locks.request('jaturi-todo',()=>{ran=1;return f()})}catch(e){if(ran)throw e;return f()}}
+  async function one(u){
+    if(!au(u)||au(u).lost)return;const T='/rest/v1/todos',rows=[];
+    for(;;){const r=await call(u,`${T}?select=id,data,deleted,updated_at&id=not.like.plan.*&order=id&limit=1000&offset=${rows.length}`);rows.push(...r);if(r.length<1000)break}
+    if(!au(u))return;
+    const s=load(u),old=JSON.stringify(s),seen=new Set();
+    for(const r of rows){if(!/^[\w-]{1,40}$/.test(r?.id))continue;seen.add(r.id);const o=s.m[r.id],at=+r.updated_at||0;if(!o||at>=o.at)s.m[r.id]={...item(r.data),x:r.deleted?1:0,at}}
+    for(const k in s.m)if(!seen.has(k)&&!s.m[k].y)delete s.m[k];
+    s.s=1;if(JSON.stringify(s)!==old){wr(DB+u,s);tell()}
+    const up=Object.entries(s.m).filter(([,v])=>v.y);
+    if(up.length){
+      await call(u,T+'?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(up.map(([id,v])=>({user_id:u,id,data:item(v),deleted:!!v.x,updated_at:v.at})))});
+      if(!au(u))return;const z=load(u);for(const [id,v] of up)if(z.m[id]?.at===v.at)delete z.m[id].y;wr(DB+u,z)}
+    /* 지운 지 90일이 넘은 흔적은 하루에 한 번 치운다 */
+    const d=Math.floor(Date.now()/864e5);if(au(u)?.gc!==d&&rows.some(r=>r.deleted&&+r.updated_at<Date.now()-7776e6)){await call(u,`${T}?deleted=eq.true&updated_at=lt.${Date.now()-7776e6}`,{method:'DELETE'});const c=au(u);if(c)wr(AU+u,{...c,gc:d})}}
+  /* 보고 있는 계정과 아직 못 올린 계정을 맞춘다. 가끔은 이름이 바뀌었는지 보려고 모든 계정을 맞춘다 */
+  async function once(){const all=runs++%4===0||!me;for(const u of accts())if(all||u===me||left(u)||!load(u).s)try{await one(u);errs[u]=''}catch(e){errs[u]=why(e)}
+    for(const h of hs)try{await h.go()}catch(e){console.error(e)}}
+  const why=e=>e.lost?'':e.st===429?'요청이 잠시 막혔습니다. 조금 뒤 다시 맞춥니다.':e.st===401||e.st===403?'서버가 접근을 거절했습니다.':e.st&&e.st<500?'서버가 요청을 받지 않았습니다. ('+(e.code||e.st)+')':navigator.onLine===false?'인터넷이 끊겨 있습니다. 연결되면 다시 맞춥니다.':'서버에 연결하지 못했습니다. 잠시 뒤 다시 맞춥니다.';
+  function sync(){
+    clearTimeout(tm);if(busy){again=true;return busy}
+    busy=(async()=>{try{do{again=false;await lock(once)}while(again)}catch(e){console.error(e)}finally{busy=null;tell()}})();return busy}
+  /* 로그인. adopt: 로그인하기 전에 이 기기에 적어 둔 것을 그 계정으로 옮긴다. 돌려주는 값: {m 알릴 말, uid} */
+  async function login(email,pw,adopt){
+    let j;try{j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:email.trim(),password:pw})})}
+    catch(e){return {m:e.code==='invalid_credentials'?'이메일이나 비밀번호가 맞지 않습니다.':e.code==='email_not_confirmed'?'이 계정은 이메일 확인이 끝나지 않았습니다. 받은 메일의 링크를 누르거나 Supabase에서 확인 처리해 주세요.':why(e)}}
+    const u=j?.user?.id;if(!u)return {m:'서버가 로그인을 받지 않았습니다.'};
+    const s=load(u),l=adopt?load(''):null;if(l)for(const k in l.m)if(!l.m[k].x)s.m[k]=l.m[k];
+    if(!wr(DB+u,s)||!keep(j,au(u)))return {m:'이 브라우저가 저장을 막고 있어 로그인할 수 없습니다.'};
+    if(l)rm(DB);await sync();return {m:'',uid:u,name:name(u)}}
+  const left=(u=me)=>Object.values(load(u).m).filter(v=>v.y).length;
+  /* 로그아웃하면 이 기기에서 그 계정의 목록만 비운다. 서버의 목록은 그대로다 */
+  function logout(u=me){const a=au(u);if(a&&!a.lost)api('/auth/v1/logout?scope=local',{method:'POST'},a.t).catch(()=>{});rm(AU+u);rm(DB+u);delete errs[u];if(me===u)me=cur();tell()}
+  const st=(u=me)=>{const a=au(u);return {in:!!a,lost:!!a?.lost,email:a?.email||'',ready:!!a&&!!load(u).s,name:a?name(u):'',err:errs[u]||'',left:left(u)}};
+  const use=u=>{if(u===me)return;me=u;if(u&&n)kick(50)},pick=u=>{wr(CUR,u);use(u)};
+  function start(f){
+    fs.push(f);if(n++)return;
+    addEventListener('storage',e=>{if(!e.key||e.key.startsWith('jaturi-todo-'))tell()});
+    addEventListener('online',()=>kick(300));addEventListener('focus',()=>kick(300));
+    document.addEventListener('visibilitychange',()=>{act=Date.now();document.hidden?(left()||hs.some(h=>h.dirty()))&&sync():kick(100)});
+    for(const t of ['pointerdown','keydown'])addEventListener(t,()=>{act=Date.now()},{passive:true,capture:true});
+    /* 보고 있을 때는 15초마다, 5분 넘게 손대지 않으면 2분마다 맞춘다 */
+    let i=0;setInterval(()=>{if(document.hidden||!accts().length)return;i++;if(Date.now()-act<3e5||i%8===0)sync()},15000);
+    kick(50)}
+  /* 두 앱을 오갈 때 보던 계정을 넘긴다. 15초 안에 열린 것만 받는다 */
+  const GO='jaturi-go',went=()=>{const g=rd(GO);rm(GO);return g&&Date.now()-g.t<15000&&accts().includes(g.u)?g.u:''},app=(k,f)=>location.protocol==='file:'?f:'../'+(/\/jaturi-/.test(location.pathname)?'jaturi-':'')+k+'/';
+  /* hook: 시간 관리 앱이 계획(id가 plan.으로 시작하는 줄)을 맞추는 자리 */
+  return {req:call,kick,why,hook:h=>hs.push(h),leave:u=>wr(GO,{u,t:Date.now()}),went,app,MAX,LN,norm,accts,name,named,byName,setName,cur,pick,use,list,past,edit,sync,login,logout,st,start,has:(id,u=me)=>!!load(u).m[id],ready:u=>st(u).ready}})();
+/* ---------- 가족 메시지: 부모가 보내고 아이가 받는다. 할 일 앱, 시간 관리 앱, 아빠 앱이 함께 쓴다 ----------
+   서버의 family(명단), cheers(메시지), progress(오늘 끝낸 공부 개수와 나무 레벨)를 쓴다. 누가 무엇을 볼 수 있는지는 서버의 접근 규칙이 정한다.
+   서버에 이 표가 없거나 명단에 없는 계정이면 조용히 쉰다. q는 아직 서버에 못 알린 읽음과 하트 */
+const FAM=(()=>{
+  const P='/rest/v1/',KEY='jaturi-fam:',off={},seen={},err={};let get=()=>'',op={},pend=null;
+  const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const rd=u=>{try{return (u&&JSON.parse(localStorage.getItem(KEY+u)))||{}}catch(e){return {}}},wr=(u,v)=>{try{localStorage.setItem(KEY+u,JSON.stringify(v))}catch(e){}};
+  const id=()=>{const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
+  const me=(u=get())=>u?rd(u).me||null:null,fam=(r,u=get())=>(rd(u).all||[]).filter(x=>x.role===r),nm=(i,u=get())=>rd(u).all?.find(x=>x.user_id===i)?.name||'가족';
+  const list=(u=get())=>{const s=rd(u);return (s.l||[]).map(x=>({...x,...s.q?.[x.id]}))},unread=(u=get())=>list(u).filter(x=>x.to_id===u&&!x.read_at).reverse();
+  const kid=()=>me()?.role==='child';
+  function tell(){try{const e=document.getElementById('fam');if(e){const h=card();if(e.dataset.h!==h){const f=e.contains(document.activeElement);e.dataset.h=h;e.innerHTML=h;if(f)e.querySelector('button')?.focus({preventScroll:true})}}const l=document.getElementById('fml');if(l)l.innerHTML=rows();op.cb?.()}catch(e){console.error(e)}}
+  async function go(){
+    const u=get(),a=u?TODO.st(u):null;if(!a?.in||a.lost||off[u]>Date.now())return;const R=(p,o)=>TODO.req(u,P+p,o),live=()=>TODO.st(u).in;
+    try{
+      if(!rd(u).me||!(seen[u]>Date.now()-6e5)){const f=await R('family?select=user_id,name,role&order=seq,name');if(!live())return;const m=f.find(x=>x.user_id===u);seen[u]=Date.now();
+        if(!m){wr(u,{});off[u]=Date.now()+6e5;err[u]='none';return tell()}wr(u,{...rd(u),me:{name:m.name,role:m.role},all:f})}
+      for(const [i,v] of Object.entries(rd(u).q||{})){await R('cheers?id=eq.'+i,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(v)});if(!live())return;const z=rd(u);if(JSON.stringify(z.q?.[i])===JSON.stringify(v)){z.l=(z.l||[]).map(x=>x.id===i?{...x,...v}:x);delete z.q[i];wr(u,z)}}
+      const l=await R('cheers?select=id,from_id,to_id,body,made_at,read_at,heart&order=made_at.desc&limit=100');if(!live())return;wr(u,{...rd(u),l});
+      if(me(u)?.role==='parent'){const p=await R('progress?select=user_id,day,done,level,stage');if(!live())return;wr(u,{...rd(u),p})}
+      else if(op.pg){const d=op.pg(u),j=JSON.stringify(d);if(d&&j!==rd(u).pg){await R('progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:u,...d})});if(!live())return;wr(u,{...rd(u),pg:j})}}
+      err[u]=''}
+    catch(e){if(e.st===404){off[u]=Date.now()+6e5;err[u]='table'}else err[u]=e.lost?'':TODO.why(e)}
+    tell()}
+  function mark(i,v){const u=get(),x=list(u).find(x=>x.id===i);if(!x)return tell();const z=rd(u);(z.q??={})[i]={read_at:x.read_at||new Date().toISOString(),heart:!!v};wr(u,z);tell();TODO.kick(100)}
+  /* 보내기. 답을 못 받아 다시 보낼 때는 같은 번호를 써서 두 번 가지 않게 한다 */
+  async function send(tos,body){
+    const u=get(),k=u+tos.join()+body;if(pend?.k!==k)pend={k,ids:tos.map(id)};const r=tos.map((t,i)=>({id:pend.ids[i],from_id:u,to_id:t,body}));
+    try{await TODO.req(u,P+'cheers',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(r)})}catch(e){if(e.st!==409)return {m:e.lost?'로그인이 풀렸습니다. 다시 로그인해 주세요.':e.st===403||e.st===401?'서버가 받지 않았습니다. 가족 명단을 확인해 주세요.':TODO.why(e)}}
+    pend=null;const z=rd(u),at=new Date().toISOString();z.l=[...r.map(x=>({...x,made_at:at,read_at:null,heart:false})),...(z.l||[])];wr(u,z);tell();TODO.kick(400);return {m:'',ids:r.map(x=>x.id)}}
+  async function del(ids){const u=get();try{await TODO.req(u,P+'cheers?id=in.('+ids.join()+')',{method:'DELETE'})}catch(e){return e.lost?'로그인이 풀렸습니다. 다시 로그인해 주세요.':TODO.why(e)}const z=rd(u);z.l=(z.l||[]).filter(x=>!ids.includes(x.id));wr(u,z);tell();return ''}
+  const when=t=>{const d=new Date(t),g=Math.round((new Date().setHours(0,0,0,0)-new Date(d).setHours(0,0,0,0))/864e5);return (g===0?'오늘':g===1?'어제':(d.getMonth()+1)+'월 '+d.getDate()+'일')+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+  const HT='<svg class="fmt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.500a4.700 4.700 0 0 1 9.500-1.500 4.700 4.700 0 0 1 9.500 1.500c0 3.500-2.500 7-9.500 12Z" fill="#ff6f9c" stroke="#43302b" stroke-width="2" stroke-linejoin="round"/></svg>';
+  function card(){const l=kid()?unread():[],x=l[0];return x?`<div class="fmc"><p class="fmh"><b>${E(nm(x.from_id))}의 메시지</b> <small>${when(x.made_at)}${l.length>1?`, 새 메시지 ${l.length}개`:''}</small></p><p class="fmb">${E(x.body)}</p><div class="fma"><button class="btn" data-fam="heart|${x.id}">${HT}하트 보내기</button><button class="btn q" data-fam="ok|${x.id}">확인</button></div></div>`:''}
+  const rows=()=>list().filter(x=>x.to_id===get()).map(x=>`<li><p class="fmb">${E(x.body)}</p><small>${E(nm(x.from_id))}, ${when(x.made_at)}</small><button class="btn q" data-fam="${x.heart?'no':'heart'}|${x.id}" aria-pressed="${!!x.heart}">${x.heart?HT+'보냄':'하트'}</button></li>`).join('')||'<li class="fm0">아직 받은 메시지가 없습니다.</li>';
+  const hist=()=>{const p=fam('parent').map(x=>x.name).join(', ')||'부모님';return `<h2 id="dh">받은 메시지</h2><p>${E(p)}에게는 오늘 끝낸 공부 개수와 나무 레벨, 메시지를 읽었는지만 보입니다. 일기, 메모, 계획 내용은 보이지 않습니다.</p><ul class="fml" id="fml">${rows()}</ul>`};
+  const btn=()=>kid()?'<button class="btn q" id="fmy" data-fmh>받은 메시지</button>':'';
+  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-fam],[data-fmh]');if(!b)return;if('fmh' in b.dataset)return op.open?.(hist());const [k,i]=b.dataset.fam.split('|'),was=!!b.closest('#fam');mark(i,k==='heart');if(was&&!unread().length)op.say?.((k==='heart'?'하트를 보냈습니다. ':'')+'받은 메시지는 '+op.at+'에서 다시 볼 수 있습니다.')});
+  /* o: {get 보고 있는 계정, cb 바뀌면 부를 것, pg 진도, open 창 열기, say 알림, at 지난 메시지가 있는 곳} */
+  function start(o){op=o;get=o.get;try{for(const k of Object.keys(localStorage))if(k.startsWith(KEY)&&!TODO.accts().includes(k.slice(KEY.length)))localStorage.removeItem(k)}catch(e){}
+    addEventListener('storage',e=>{if(e.key?.startsWith(KEY))tell()});TODO.hook({go,dirty:()=>Object.keys(rd(get()).q||{}).length>0});tell()}
+  return {start,tell,go,me,fam,nm,list,unread,send,del,mark,when,btn,HT,prog:(i,u=get())=>rd(u).p?.find(x=>x.user_id===i),err:(u=get())=>err[u]||'',retry:()=>{const u=get();off[u]=seen[u]=0;return TODO.sync()},forget:u=>{try{localStorage.removeItem(KEY+u)}catch(e){}}}})();
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),RN='아빠',RK='papa',CK=`jaturi-${RK}-cur`,TK=`jaturi-${RK}-to:`;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,rs=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},ws=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let un=null,tt=0,ask='',more=false,busy=false,cu='';
+/* 가족 명단에 RN(아빠 또는 엄마)으로 등록된 부모만 이 앱을 쓴다. 명단은 서버에 있어 앱에서 이름을 바꿔도 들어올 수 없다 */
+const okp=m=>m?.role==='parent'&&m.name===RN;
+/* 이 기기에 로그인된 계정 가운데 그 계정을 고른다. 할 일 앱이 보고 있는 계정은 건드리지 않는다 */
+const cur=()=>{const l=TODO.accts(),c=rs(CK);return l.includes(c)?c:l.find(u=>okp(FAM.me(u)))||''},who=()=>cu;
+const PET={b:['#6fb6ee',''],c:['#fff','<g fill="#fff" stroke="#43302b" stroke-width="2.5"><ellipse cx="25" cy="6" rx="7" ry="17" transform="rotate(-8 25 6)"/><ellipse cx="47" cy="6" rx="7" ry="17" transform="rotate(8 47 6)"/></g><g fill="#ffb3cd"><ellipse cx="25" cy="7" rx="3" ry="11" transform="rotate(-8 25 7)"/><ellipse cx="47" cy="7" rx="3" ry="11" transform="rotate(8 47 7)"/></g>'],a:['#ffd84d','<path d="M37 15c-8-3-7-12 0-14 0 5 5 5 7 1 3 6-1 11-7 13" fill="#ffd84d" stroke="#43302b" stroke-width="2.5" stroke-linejoin="round"/>'],p:['#d9a066','<g fill="#d9a066" stroke="#43302b" stroke-width="2.5"><circle cx="17" cy="19" r="8"/><circle cx="55" cy="19" r="8"/></g><g fill="#ffd9ae"><circle cx="17" cy="19" r="3.500"/><circle cx="55" cy="19" r="3.500"/></g>']};
+function pet(k){const mom=k==='m';if(mom)k='p';const [c,x]=PET[k],S='stroke="#43302b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"';
+  return `${x}<path d="M8 50C8 24 20 14 36 14S64 24 64 50Z" fill="${c}" ${S}/>${k==='b'?'<path d="M14 49C13 30 20 24 27 24c5 0 7 3 9 5 2-2 4-5 9-5 7 0 14 6 13 25Z" fill="#fff"/>':k==='p'?'<ellipse cx="36" cy="41" rx="12" ry="8.500" fill="#ffe3c2"/>':''}<path d="M23 32q4-5 8 0M41 32q4-5 8 0" fill="none" ${S}/><g fill="#ff9dbb"><ellipse cx="18" cy="41" rx="4.500" ry="3"/><ellipse cx="54" cy="41" rx="4.500" ry="3"/></g>${k==='p'?`<ellipse cx="36" cy="36" rx="3.800" ry="2.800" fill="#43302b"/>${mom?`<path d="M31 41q5 5 10 0" fill="none" ${S}/><path d="M54 13c-4-6-11-6-11 0s7 6 11 0c4-6 11-6 11 0s-7 6-11 0Z" fill="#ff8fb3" ${S}/><circle cx="54" cy="13" r="3" fill="#ff6f9c" ${S}/>`:'<path d="M36 41c-3-3-8-2-9 2 4 1 7 0 9-2 2 2 5 3 9 2-1-4-6-5-9-2Z" fill="#43302b"/>'}`:k==='c'?`<path d="M30 38q3 4 6 0 3 4 6 0" fill="none" ${S}/>`:`<path d="M31 38q5-4 10 0-5 6-10 0Z" fill="#ff9f40" ${S}/>`}<g fill="${c}" ${S}><ellipse cx="19" cy="50" rx="7" ry="5"/><ellipse cx="53" cy="50" rx="7" ry="5"/></g>`}
+/* 레벨에 따라 자라는 작은 나무 */
+function tree(v){const S='stroke="#43302b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"',k=v<50?0:v<200?1:v<500?2:3,g=['#8fe3a8','#6fcf8b','#4fb873','#ffd84d'][k],r=[13,18,23,24][k],y=[38,33,29,28][k];
+  return `<svg class="tr" viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="64" rx="27" ry="5" fill="#43302b22"/><path d="M${33-k} 64V${y}H${39+k}V64Z" fill="#c98d5a" ${S}/>${k?`<circle cx="${36-r*.7}" cy="${y+3}" r="${r*.62}" fill="${g}" ${S}/><circle cx="${36+r*.7}" cy="${y+3}" r="${r*.62}" fill="${g}" ${S}/>`:`<path d="M36 26C30 13 20 13 16 15c1 8 9 13 20 11 11 2 19-3 20-11-4-2-14-2-20 11Z" fill="#c8f5d2" ${S}/>`}<circle cx="36" cy="${y}" r="${r}" fill="${g}" ${S}/><path d="M29 ${y}q2.500-3 5 0M38 ${y}q2.500-3 5 0M33 ${y+5}q3 3 6 0" fill="none" ${S} style="stroke-width:2"/>${k>1?`<g fill="#ff6b5e" ${S} style="stroke-width:1.800"><circle cx="20" cy="${y+10}" r="3.500"/><circle cx="52" cy="${y+8}" r="3.500"/><circle cx="37" cy="${y-15}" r="3.500"/></g>`:''}</svg>`}
+const QK=n=>['오늘도 수고했어!',`${n}가 늘 응원할게`,'네가 정말 자랑스러워','조금 쉬어도 괜찮아','밥 잘 챙겨 먹어','사랑해'];
+const kids=()=>FAM.fam('child'),my=()=>FAM.me()?.name||RN;
+function tos(){const l=kids().map(x=>x.user_id),s=rs(TK+who()).split(',').filter(x=>l.includes(x));return s.length?s:l}
+const names=t=>{const l=kids();return l.length>1&&t.length===l.length?(l.length===2?'둘 다':'모두'):t.map(i=>FAM.nm(i)).join(', ')};
+const set=(e,h)=>{if(e.dataset.h===h)return;const f=e.contains(document.activeElement)&&document.activeElement.id;e.dataset.h=h;e.innerHTML=h;if(f)$(f)?.focus({preventScroll:true})};
+const josa=n=>n+((n.charCodeAt(n.length-1)-44032)%28>0?'이':'');
+function draw(){
+  cu=cur();const u=who(),s=u?TODO.st(u):{},m=FAM.me(),er=FAM.err(),par=okp(m),d=new Date();
+  $('day').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;$('ttl').textContent=document.title=RN+' 앱';$('me').textContent=u?m?.name||'계정':'로그인';
+  const card=(p,b)=>`<div class="note"><p>${p}</p>${b}</div>`,lg='<button class="btn" data-lg>로그인</button>',re='<button class="btn" data-re>다시 확인</button>';
+  set($('note'),!u?card(RN+' 계정으로 로그인하면 아이들에게 격려 메시지를 보낼 수 있습니다.',lg):s.lost?card('로그인이 풀렸습니다. 다시 로그인해 주세요.',lg):er==='table'?card('Supabase에서 가족 메시지 설정을 아직 하지 않았습니다. 설정 글 1번과 2번을 실행한 뒤 다시 확인해 주세요.',re):er==='none'?card('이 계정은 가족 명단에 없습니다. Supabase에서 가족 명단(2번 글)을 실행한 뒤 다시 확인해 주세요.',re):m&&!par?card(`${esc(m.name)} 계정으로 로그인되어 있습니다. 이 앱은 가족 명단에 ${RN}로 등록된 계정만 쓸 수 있습니다.`,`<button class="btn" data-lg>${RN} 계정으로 로그인</button>`):par&&!kids().length?card('가족 명단에 아이가 없습니다. Supabase에서 가족 명단을 확인해 주세요.',re):'');
+  const on=par&&kids().length>0;$('view').hidden=!on;$('sync').className='pad'+(er&&on?' warn':'');$('sync').textContent=!on?(u&&!m&&!er&&!s.lost?'가족 명단을 확인하고 있습니다.':''):er?er+(er.includes('다시')?'':' 잠시 뒤 다시 확인합니다.'):'아이들의 일기와 메모, 계획 내용은 보이지 않습니다.';if(!on)return;
+  const t=iso(d),pk=['b','c','a'],pc=['#b5e0ff','#ffc9de','#bdf0cf'];
+  set($('kids'),kids().map((k,i)=>{const p=FAM.prog(k.user_id),n=p?.day===t?p.done:0;return `<div class="kd" style="--k:${pc[i%3]}"><svg class="mc" viewBox="0 -14 72 70" aria-hidden="true">${pet(pk[i%3])}</svg><h2>${esc(k.name)}</h2><p>오늘 끝낸 공부</p><p class="n">${n}<small>개</small></p><p>${p?`나무 레벨 ${p.level}${p.stage?', '+esc(p.stage):''}`:'시간 관리 앱 소식이 아직 없습니다.'}</p>${p?tree(p.level):''}</div>`}).join(''));
+  const c=tos(),l=kids();set($('to'),l.map(k=>`<button type="button" id="to${k.user_id}" data-to="${k.user_id}" aria-pressed="${c.length===1&&c[0]===k.user_id||c.length>1&&c.length<l.length&&c.includes(k.user_id)}">${esc(k.name)}</button>`).join('')+(l.length>1?`<button type="button" id="toall" data-to="" aria-pressed="${c.length===l.length}">${names(l.map(x=>x.user_id))}</button>`:''));
+  set($('qk'),QK(josa(my())).map((x,i)=>`<button type="button" id="q${i}" data-qk="${esc(x)}">${esc(x)}</button>`).join(''));if(!busy)$('go').textContent=c.map(i=>FAM.nm(i)).join(', ')+'에게 보내기';
+  sentL()}
+function sentL(){const g=new Map();for(const x of FAM.list())if(x.from_id===who()){const k=x.made_at+x.body;g.has(k)?g.get(k).push(x):g.set(k,[x])}const a=[...g.values()],v=more?a:a.slice(0,8);
+  set($('sent'),`<svg class="mc" viewBox="0 -14 72 70" aria-hidden="true">${pet('a')}</svg><h2>보낸 메시지</h2>`+(v.length?`<ul id="sl">${v.map(r=>{const i=r.map(x=>x.id).join();r.sort((x,y)=>FAM.nm(x.to_id)<FAM.nm(y.to_id)?-1:1);return `<li><p>${esc(r[0].body)}</p><div class="mt"><span>${FAM.when(r[0].made_at)}</span>${r.map(x=>`<span class="${x.read_at?'y':''}">${esc(FAM.nm(x.to_id))} ${x.heart?FAM.HT+'하트':x.read_at?'읽음':'아직 안 읽음'}</span>`).join('')}<button class="${ask===i?'s':''}" id="d${r[0].id}" data-del="${i}">${ask===i?'정말 지우기':'지우기'}</button></div></li>`}).join('')}</ul>${a.length>v.length?`<button class="btn q" id="more" data-more>지난 메시지 ${a.length-v.length}개 더 보기</button>`:''}`:'<p class="no">아직 보낸 메시지가 없습니다. 첫 마디를 건네 보세요.</p>'))}
+function toast(m,u){un=u||null;$('toast').innerHTML=`<span>${esc(m)}</span>${u?'<button data-un>취소하기</button>':''}`;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;un=null},8000)}
+async function send(b,own){if(busy)return;const t=tos(),n=t.map(i=>FAM.nm(i)).join(', ');busy=true;$('er').textContent='';$('go').disabled=true;$('go').textContent='보내는 중';for(const x of $('qk').children)x.disabled=true;
+  const r=await FAM.send(t,b);busy=false;$('go').disabled=false;for(const x of $('qk').children)x.disabled=false;draw();if(r.m)$('er').textContent='보내지 못했습니다. '+r.m;else{if(own)$('wt').value='';toast(n+'에게 보냈습니다.',r.ids)}}
+const show=h=>{$('dlg').innerHTML=h+'<button class="btn q" data-x>닫기</button>';if(!$('dlg').open)$('dlg').showModal()};
+function acc(){const u=who();if(!u)return logF();show(`<h2 id="dh">계정</h2><p>${esc(FAM.me()?.name||'')} ${esc(TODO.st(u).email)}</p><button class="btn q" data-lg>다른 계정으로 로그인</button><button class="btn q" data-out>로그아웃</button>`)}
+function logF(){show(`<h2 id="dh">${RN} 로그인</h2><p>할 일 앱과 시간 관리 앱에서 쓰는 ${RN} 계정의 이메일과 비밀번호를 적으세요.</p><form id="lf"><label>이메일<input id="lm" type="email" required autocomplete="username"></label><label>비밀번호<input id="lp" type="password" required autocomplete="current-password"></label><p id="le" class="warn" role="alert"></p><button class="btn" id="lb">로그인</button></form>`);$('lm').focus()}
+document.addEventListener('submit',async e=>{e.preventDefault();
+  if(e.target.id==='wf'){const b=$('wt').value.trim();b?send(b,1):$('wt').focus()}
+  else if(e.target.id==='lf'){const b=$('lb');b.disabled=true;b.textContent='로그인하는 중';$('le').textContent='';const r=await TODO.login($('lm').value,$('lp').value);
+    if(r.m){if($('le')){$('le').textContent=r.m;b.disabled=false;b.textContent='로그인';$('lp').focus()}return}
+    ws(CK,r.uid);cu=r.uid;TODO.use(r.uid);await FAM.retry();$('dlg').close();draw()}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;if(ask&&q.del!==ask){ask='';sentL()}
+  if('to' in q){ws(TK+who(),q.to);draw()}
+  else if(q.qk)send(q.qk);
+  else if(q.del){if(ask!==q.del){ask=q.del;return sentL()}ask='';b.disabled=true;const m=await FAM.del(q.del.split(','));sentL();toast(m?'지우지 못했습니다. '+m:'지웠습니다. 아이의 앱에서도 사라집니다.')}
+  else if('un' in q){const l=un;$('toast').hidden=true;un=null;if(l){const m=await FAM.del(l);toast(m?'취소하지 못했습니다. '+m:'보낸 메시지를 취소했습니다.')}}
+  else if('more' in q){more=true;sentL()}
+  else if('me' in q)acc();
+  else if('lg' in q)logF();
+  else if('re' in q){b.disabled=true;b.textContent='확인하는 중';await FAM.retry();delete $('note').dataset.h;draw()}
+  else if('x' in q)$('dlg').close();
+  else if('out' in q){const u=who();TODO.logout(u);FAM.forget(u);ws(CK,'');cu=cur();TODO.use(cu);$('dlg').close();draw()}});
+$('bear').innerHTML=pet(RK==='mama'?'m':'p');cu=cur();TODO.use(who());FAM.start({get:who,cb:draw});draw();TODO.start(draw);setInterval(draw,60000);
+</script>
+<script>if('serviceWorker' in navigator){const w=navigator.serviceWorker,had=!!w.controller;let on=0;
+const go=()=>document.querySelector('dialog[open]')||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)?setTimeout(go,2000):location.reload();
+w.addEventListener('controllerchange',()=>{if(had&&!on){on=1;go()}});
+w.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}navigator.storage?.persist?.().catch(()=>{});</script>
+</body>
+</html>
