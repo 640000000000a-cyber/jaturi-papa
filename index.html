@@ -58,18 +58,28 @@ footer{color:var(--mute);font-size:14.5px;padding-block:14px max(14px,env(safe-a
 #toast{position:fixed;inset:auto 16px max(18px,env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border-radius:26px;padding:6px 10px 6px 20px;display:flex;gap:12px;align-items:center;min-height:52px;z-index:5;box-shadow:0 0 0 1.5px #fff,0 8px 20px var(--sh)}#toast[hidden]{display:none}#toast button{min-height:44px;padding:0 12px;text-decoration:underline;white-space:nowrap;flex:none}
 dialog{width:min(420px,calc(100vw - 32px));border:0;border-radius:28px;padding:24px;background:#fff;color:var(--ink)}dialog::backdrop{background:#1d355799}dialog label{display:block;margin-top:14px}dialog label input{margin-top:4px}#dlg .btn{width:100%;margin-top:12px;white-space:normal}dialog p{margin-top:8px;overflow-wrap:anywhere}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:40px;align-content:start}#sent{grid-area:auto}}
+/* 아이 카드의 소식, 새 하트, 추천 말 */
+.kd .n.w{font-size:20px;line-height:1.3;padding:5px 0 4px;color:var(--mute)}.kd .ls{margin-top:8px;font-size:14.5px;line-height:1.35;color:var(--mute);text-wrap:balance}.kd .ls b{color:var(--hd)}
+.kd{grid-template-rows:auto auto auto auto auto 1fr auto}.kd .lv+.ls{align-self:start}
+.note .fmt{width:24px;height:24px}#tw{margin:-2px 0 10px;font-size:15px;color:var(--mute)}#tw b{color:var(--hd)}
+#qk small{display:block;font-size:13px;color:var(--mute)}
+.sgl{display:grid;gap:8px;margin:0}.sgl:empty{display:none}.sgl button{min-height:48px;padding:10px 16px;border-radius:20px;text-align:left;line-height:1.35;background:#ffffffd9;box-shadow:inset 0 0 0 1.5px var(--line)}
+#sg button{padding:4px 14px}.ct{display:flex;justify-content:space-between;gap:12px;margin:-4px 4px 0;font-size:14.5px;color:var(--mute)}
+#er button{min-height:44px;padding:0 8px;font-weight:700;text-decoration:underline}#fl{margin-top:14px}
+.mt .ac{display:flex;margin-inline-start:auto}.mt .ac button{margin:0}
+@media(prefers-reduced-motion:reduce){.btn:active,#qk button:active{transform:none}}
 /* 휴대폰 */
-@media(max-width:640px){main{padding-top:40px}section{padding:16px 14px 18px}.top{display:grid;grid-template-columns:minmax(0,1fr) auto}.top p{grid-area:2/1;font-size:15px}#me{grid-area:1/2/3/3}#kids{gap:42px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}.kd:only-child,.kd:last-child:nth-child(odd){grid-column:1/-1}.kd{padding:14px 9px 12px}.kd .tr{width:min(100%,124px)}.kd p{font-size:15px}.kd .lv{font-size:12.5px;letter-spacing:-.055em;padding:5px 5px}.kd .btn{font-size:16px}.mc{right:10px}.mc,.mc svg,svg.mc{width:48px}.mc{top:-36px}.kd .mc{right:7px}.kd .mc[data-n]::after{font-size:13px;padding:2px 9px 3px}#qk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#qk button{padding:8px 3px;font-size:14.5px;letter-spacing:-.055em;word-spacing:-.06em}}
-@media(max-width:350px){.seg button{padding:4px 12px;font-size:16px}#pl button{padding:4px 8px;font-size:15px}.kd .btn svg,.kd .mc[data-n]::after{display:none}}
+@media(max-width:640px){main{padding-top:40px}section{padding:16px 14px 18px}.top{display:grid;grid-template-columns:minmax(0,1fr) auto}.top p{grid-area:2/1;font-size:15px}#me{grid-area:1/2/3/3}#kids{gap:42px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}.kd:only-child,.kd:last-child:nth-child(odd){grid-column:1/-1}.kd{padding:14px 9px 12px}.kd .tr{width:min(100%,124px)}.kd p{font-size:15px}.kd .lv{font-size:14px;padding:5px 8px}.kd .ls{font-size:14px}#sg{display:grid;grid-template-columns:repeat(4,auto);width:100%}#sg button{padding:4px 2px;font-size:15px}.kd .btn{font-size:16px}.mc{right:10px}.mc,.mc svg,svg.mc{width:48px}.mc{top:-36px}.kd .mc{right:7px}.kd .mc[data-n]::after{font-size:13px;padding:2px 9px 3px}#qk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#qk button{padding:8px 6px;font-size:15px}}
+@media(max-width:350px){#sg{grid-template-columns:1fr 1fr}.seg button{padding:4px 12px;font-size:16px}#pl button{padding:4px 8px;font-size:15px}.kd .btn svg,.kd .mc[data-n]::after{display:none}}
 </style>
 </head>
 <body>
-<header class="pad"><div class="top"><h1 id="ttl">아빠 앱</h1><p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4M8 14h.01M12 14h.01M16 14h.01M8 17.300h.01M12 17.300h.01"/></svg><span id="day"></span></p><button id="me" data-me aria-haspopup="dialog">로그인</button></div><div id="note"></div></header>
+<header class="pad"><div class="top"><h1 id="ttl">아빠 앱</h1><p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4M8 14h.01M12 14h.01M16 14h.01M8 17.300h.01M12 17.300h.01"/></svg><span id="day"></span></p><button id="me" data-me aria-haspopup="dialog">로그인</button></div><div id="note"></div><div id="nh" role="status"></div></header>
 <main class="pad" id="view" hidden><div id="kids"></div>
 <section id="cmp"><svg class="mc" id="bear" viewBox="0 -14 72 70" aria-hidden="true"></svg><h2>격려 메시지</h2><div class="seg" id="to" role="group" aria-label="받을 사람"></div>
 <h3>어디로 보낼까요?</h3><div class="seg" id="pl" role="group" aria-label="보낼 곳"></div><p id="ph"></p>
-<div class="hr"><h3>눌러서 바로 보내기</h3><button type="button" class="lk" data-eq><span>문구 고치기</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4.500L16.500 4a2.100 2.100 0 0 1 3.500 3.500L8.500 19Z"/></svg></button></div><div id="qk"></div>
-<h3 id="wh">직접 적어 보내기</h3><form id="wf"><textarea id="wt" maxlength="200" aria-labelledby="wh" placeholder="하고 싶은 말을 적으세요"></textarea><button class="btn" id="go">보내기</button></form><p id="er" role="alert"></p></section>
+<div class="hr"><h3>눌러서 바로 보내기</h3><button type="button" class="lk" data-eq><span>문구 고치기</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4.500L16.500 4a2.100 2.100 0 0 1 3.500 3.500L8.500 19Z"/></svg></button></div><p id="tw"></p><div id="qk"></div>
+<h3 id="wh">직접 적어 보내기</h3><form id="wf"><div class="seg" id="sg" role="group" aria-label="상황별 추천 말"></div><div class="sgl" id="sl2"></div><textarea id="wt" maxlength="200" aria-labelledby="wh" aria-describedby="ct" placeholder="하고 싶은 말을 적으세요. 위에서 상황을 고르면 추천 말이 나옵니다."></textarea><p class="ct"><span id="dv"></span><span id="ct">0/200</span></p><button class="btn" id="go">보내기</button></form><p id="er" role="alert"></p></section>
 <section id="sent"></section></main>
 <footer class="pad" id="sync" role="status"></footer>
 <div id="toast" role="status" hidden></div>
@@ -210,7 +220,9 @@ const FAM=(()=>{
   return {start,place,tell,go,me,fam,nm,list,unread,send,del,mark,when,btn,HT,prog:(i,u=get())=>rd(u).p?.find(x=>x.user_id===i),err:(u=get())=>err[u]||'',retry:()=>{const u=get();off[u]=seen[u]=0;return TODO.sync()},forget:u=>{try{localStorage.removeItem(KEY+u)}catch(e){}}}})();
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),RN='아빠',RK='papa',CK=`jaturi-${RK}-cur`,TK=`jaturi-${RK}-to:`;
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,rs=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},ws=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let un=null,tt=0,ask='',more=false,busy=false,cu='',pl='';
+let un=null,tt=0,ask='',more=false,busy=false,cu='',pl='',sg=-1,fl='',du=null,rt=null;
+/* DK 쓰던 글, HK 이미 본 하트의 편지 번호. 둘 다 이 기기에만 둔다 */
+const DK=`jaturi-${RK}-dr:`,HK=`jaturi-${RK}-hs:`;
 /* 보낼 곳: 할 일 앱과 시간 관리 앱의 메시지, 또는 수면 앱과 걱정고래의 유리병 */
 const GL='<svg viewBox="0 0 24 28" aria-hidden="true"><g stroke="#1d3557" stroke-width="2" stroke-linejoin="round"><path d="M9 1.500h6V6H9Z" fill="#c98d5a"/><path d="M8.500 6h7v3c0 2.500 6 2.500 6 7v7q0 3.500-3.500 3.500H6Q2.500 26.500 2.500 23v-7c0-4.500 6-4.500 6-7Z" fill="#dff7fb"/><path d="M8 14.500h8v8H8Z" fill="#fff3c9" stroke-width="1.500"/></g></svg>',PL=[['','할 일, 시간 앱'],['sleep','수면 앱','수면 앱'],['whale','걱정고래','걱정고래']],pn=k=>PL.find(x=>x[0]===k);
 /* 가족 명단에 RN(아빠 또는 엄마)으로 등록된 부모만 이 앱을 쓴다. 명단은 서버에 있어 앱에서 이름을 바꿔도 들어올 수 없다 */
@@ -234,33 +246,50 @@ function tree(v){const k=v<50?0:v<200?1:v<500?2:3,[a,b,l]=[['#c9ee9a','#8fcf6a',
   <g fill="#3c2a20"><circle cx="51" cy="${y}" r="2.400"/><circle cx="69" cy="${y}" r="2.400"/></g><path d="M56 ${y+3}q4 4.500 8 0" fill="none" stroke="#3c2a20" stroke-width="2" stroke-linecap="round"/><g fill="#ff9a8a" opacity=".75"><ellipse cx="45" cy="${y+5}" rx="4.200" ry="2.600"/><ellipse cx="75" cy="${y+5}" rx="4.200" ry="2.600"/></g>
   ${k>1?ap(36,38)+ap(60,22)+ap(85,37)+ap(27,64)+ap(92,64):''}${fl(19,9,'#ffc94d')}${fl(100,10,'#ff9db8')}${k>1?'':fl(28,5,'#ff9db8')}</svg>`}
 const QK=n=>['오늘도 수고했어! 👏',`${n}가 늘 응원할게! ${RK==='mama'?'💕':'✊'}`,'네가 정말 자랑스러워 🥰','조금 쉬어도 괜찮아 ☕','밥 잘 챙겨 먹어 🍚','사랑해 ❤️'];
+/* 상황별 추천 말. 누르면 바로 가지 않고 입력칸에 채워져 고쳐 쓸 수 있다. 결과보다 한 일과 마음을 짚는 말로 고른다 */
+const SG=[['잘했을 때',['끝까지 해낸 모습이 정말 멋졌어 👏','어려운데도 포기하지 않았구나. 대단해 💪','스스로 시작한 게 제일 기특해 🌱','지난번보다 한 걸음 더 나아갔네 ⭐']],['힘들 때',['오늘 많이 힘들었지? 여기까지 온 것도 잘한 거야 ☕',`무슨 일이 있어도 ${RN}는 네 편이야 💜`,'못 한 건 내일 해도 괜찮아. 오늘은 푹 쉬자 🌙',`이야기하고 싶을 때 언제든 ${RN}한테 와 🤗`]],['시험 앞',['준비한 만큼만 하고 오면 돼 🍀','떨리면 숨을 천천히 세 번 쉬어 봐 🙂','점수보다 네가 훨씬 더 소중해 💕','시험 끝나면 맛있는 거 먹으러 가자 🍜']],['보통날',['이따가 오늘 있었던 일 들려줘 😊',RK==='papa'?'주말에 같이 나가서 바람 쐬자 🚲':'네가 웃으면 집이 환해져 ☀️','오늘 도와줘서 정말 고마웠어 🙏','잘 자, 좋은 꿈 꿔 🌙']]];
 const QS=`jaturi-${RK}-qk:`,qks=()=>{const d=QK(josa(my()));try{const v=JSON.parse(rs(QS+who()));if(Array.isArray(v)&&v.some(x=>x))return v.slice(0,6)}catch(e){}return d};
 const kids=()=>FAM.fam('child'),my=()=>FAM.me()?.name||RN;
 function tos(){const l=kids().map(x=>x.user_id),s=rs(TK+who()).split(',').filter(x=>l.includes(x));return s.length?s:l}
 const names=t=>{const l=kids();return l.length>1&&t.length===l.length?(l.length===2?'둘 다':'모두'):t.map(i=>FAM.nm(i)).join(', ')};
 const set=(e,h)=>{if(e.dataset.h===h)return;const f=e.contains(document.activeElement)&&document.activeElement.id;e.dataset.h=h;e.innerHTML=h;if(f)$(f)?.focus({preventScroll:true})};
 const josa=n=>n+((n.charCodeAt(n.length-1)-44032)%28>0?'이':'');
+const mine=()=>FAM.list().filter(x=>x.from_id===who()),ago=t=>Math.round((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);
+/* 그 아이에게 마지막으로 보낸 때와 안 읽은 수. 서버는 최근 100개만 주므로 꽉 찼는데 없으면 말하지 않는다 */
+function last(k){const a=mine().filter(x=>x.to_id===k),n=a.filter(x=>!x.read_at).length;if(!a.length)return FAM.list().length<100?'첫 메시지를 기다려요':'';const g=ago(a.reduce((m,x)=>x.made_at>m?x.made_at:m,''));return `${g<=0?'오늘 메시지 보냄':'마지막 메시지 '+(g===1?'어제':g+'일 전')}${n?`<br><b>안 읽은 메시지 ${n}개</b>`:''}`}
+/* 새 하트. 처음 쓸 때는 지난 하트를 본 것으로 치고, 그 뒤에 온 것만 알린다 */
+const hts=()=>mine().filter(x=>x.heart),sawH=()=>ws(HK+who(),JSON.stringify(hts().map(x=>x.id)));
+function newH(){if(!rs(HK+who())){if(mine().length)sawH();return []}let s=[];try{s=JSON.parse(rs(HK+who()))}catch(e){}return hts().filter(x=>!s.includes(x.id))}
+function heartN(on){const l=on?newH():[],w=[...new Set(l.map(x=>FAM.nm(x.to_id)))].join(', '),b=l[0]?.body||'';set($('nh'),l.length?`<div class="note">${FAM.HT}<p><b>${esc(w)}</b>의 하트${l.length>1?` ${l.length}개`:''}가 도착했습니다.${l.length===1?`<br>“${esc([...b].length>40?[...b].slice(0,40).join('')+'…':b)}”`:''}</p><button class="btn q" id="hk" data-hk>확인</button></div>`:'')}
+/* 쓰던 글은 적는 대로 남겨 두었다가 앱을 다시 열면 되살린다 */
+function count(){$('ct').textContent=$('wt').value.length+'/200';$('dv').textContent=$('wt').value.trim()?'쓰던 글은 저장됩니다.':''}
+function write(v){$('wt').value=v.slice(0,200);ws(DK+who(),$('wt').value);count()}
+function drawS(){set($('sg'),SG.map((x,i)=>`<button type="button" id="sg${i}" data-sg="${i}" aria-pressed="${sg===i}">${x[0]}</button>`).join(''));set($('sl2'),sg<0?'':SG[sg][1].map(x=>`<button type="button" data-sf="${esc(x)}">${esc(x.replace(/ (?=\p{Extended_Pictographic}\S*$)/u,' '))}</button>`).join(''))}
 function draw(){
   cu=cur();const u=who(),s=u?TODO.st(u):{},m=FAM.me(),er=FAM.err(),par=okp(m),d=new Date();
   $('day').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;$('ttl').textContent=document.title=RN+' 앱';$('me').textContent=u?m?.name||'계정':'로그인';$('me').className=par?'p':'';
   const card=(p,b)=>`<div class="note"><p>${p}</p>${b}</div>`,lg='<button class="btn" data-lg>로그인</button>',re='<button class="btn" data-re>다시 확인</button>';
   set($('note'),!u?card(RN+' 계정으로 로그인하면 아이들에게 격려 메시지를 보낼 수 있습니다.',lg):s.lost?card('로그인이 풀렸습니다. 다시 로그인해 주세요.',lg):er==='table'?card('Supabase에서 가족 메시지 설정을 아직 하지 않았습니다. 설정 글 1번과 2번을 실행한 뒤 다시 확인해 주세요.',re):er==='none'?card('이 계정은 가족 명단에 없습니다. Supabase에서 가족 명단(2번 글)을 실행한 뒤 다시 확인해 주세요.',re):m&&!par?card(`${esc(m.name)} 계정으로 로그인되어 있습니다. 이 앱은 가족 명단에 ${RN}로 등록된 계정만 쓸 수 있습니다.`,`<button class="btn" data-lg>${RN} 계정으로 로그인</button>`):par&&!kids().length?card('가족 명단에 아이가 없습니다. Supabase에서 가족 명단을 확인해 주세요.',re):'');
-  const on=par&&kids().length>0;$('view').hidden=!on;$('sync').className='pad'+(er&&on?' warn':'');$('sync').textContent=!on?(u&&!m&&!er&&!s.lost?'가족 명단을 확인하고 있습니다.':''):er?er+(er.includes('다시')?'':' 잠시 뒤 다시 확인합니다.'):'아이들의 일기와 메모, 계획 내용은 보이지 않습니다.';if(!on)return;
+  const on=par&&kids().length>0;heartN(on);if(du!==u){du=u;$('wt').value=u?rs(DK+u):'';count()}$('view').hidden=!on;$('sync').className='pad'+(er&&on?' warn':'');$('sync').textContent=!on?(u&&!m&&!er&&!s.lost?'가족 명단을 확인하고 있습니다.':''):er?er+(er.includes('다시')?'':' 잠시 뒤 다시 확인합니다.'):'아이들의 일기와 메모, 계획 내용은 보이지 않습니다.';if(!on)return;
   const t=iso(d),sel=tos(),pk=['b','c','a'];
-  set($('kids'),kids().map((k,i)=>{const p=FAM.prog(k.user_id),n=p?.day===t?p.done:0;return `<div class="kd${sel.length<kids().length&&sel.includes(k.user_id)?' on':''}"><div class="mc" data-n="${esc(k.name)}" aria-hidden="true"><svg viewBox="0 -14 72 70">${pet(pk[i%3])}</svg></div><h2>${esc(k.name)}</h2>${tree(p?.level||1).replace('class="tr"',p?'class="tr"':'class="tr z"')}<p>오늘 끝낸 공부</p><p class="n">${n}<small>개</small></p><p class="lv">${p?`${p.level<200?'🌱':'⭐'} 나무 레벨 ${p.level}${p.stage?' · '+esc(p.stage):''}`:'시간 관리 앱 소식이 아직 없습니다.'}</p><button type="button" class="btn" id="kb${k.user_id}" data-kd="${k.user_id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${i%2?'<path d="M12 4H6.500A2.500 2.500 0 0 0 4 6.500v11A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500V12M10 14l.6-3L18 3.600a1.700 1.700 0 0 1 2.400 2.400L13 13.400Z"/>':'<path d="M12 4c5 0 9 3 9 7.200s-4 7.200-9 7.200a11 11 0 0 1-2.600-.3L5 20.500l.7-3.700C4 15.500 3 13.500 3 11.200 3 7 7 4 12 4ZM8 11.300h.01M12 11.300h.01M16 11.300h.01"/>'}</svg><span>${esc(k.name)}에게 쓰기</span></button></div>`}).join(''));
+  set($('kids'),kids().map((k,i)=>{const p=FAM.prog(k.user_id),live=p?.day===t;return `<div class="kd${sel.length<kids().length&&sel.includes(k.user_id)?' on':''}"><div class="mc" data-n="${esc(k.name)}" aria-hidden="true"><svg viewBox="0 -14 72 70">${pet(pk[i%3])}</svg></div><h2>${esc(k.name)}</h2>${tree(p?.level||1).replace('class="tr"',p?'class="tr"':'class="tr z"')}<p>오늘 끝낸 공부</p>${live?`<p class="n">${p.done}<small>개</small></p>`:'<p class="n w">아직 소식 없음</p>'}<p class="lv">${p?`${p.level<200?'🌱':'⭐'} 레벨 ${p.level}${p.stage?' · '+esc(p.stage):''}`:'시간 관리 앱 소식이 아직 없습니다.'}</p><p class="ls">${p?.day&&!live?`지난 소식 ${+p.day.slice(5,7)}월 ${+p.day.slice(8)}일, ${p.done}개<br>`:''}${last(k.user_id)}</p><button type="button" class="btn" id="kb${k.user_id}" data-kd="${k.user_id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${i%2?'<path d="M12 4H6.500A2.500 2.500 0 0 0 4 6.500v11A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500V12M10 14l.6-3L18 3.600a1.700 1.700 0 0 1 2.400 2.400L13 13.400Z"/>':'<path d="M12 4c5 0 9 3 9 7.200s-4 7.200-9 7.200a11 11 0 0 1-2.600-.3L5 20.500l.7-3.700C4 15.500 3 13.500 3 11.200 3 7 7 4 12 4ZM8 11.300h.01M12 11.300h.01M16 11.300h.01"/>'}</svg><span>${esc(k.name)}에게 쓰기</span></button></div>`}).join(''));
   const c=tos(),l=kids();set($('to'),l.map(k=>`<button type="button" id="to${k.user_id}" data-to="${k.user_id}" aria-pressed="${c.length===1&&c[0]===k.user_id||c.length>1&&c.length<l.length&&c.includes(k.user_id)}">${esc(k.name)}</button>`).join('')+(l.length>1?`<button type="button" id="toall" data-to="" aria-pressed="${c.length===l.length}">${names(l.map(x=>x.user_id))}</button>`:''));
   set($('pl'),PL.map(([k,n])=>`<button type="button" id="pl${k}" data-pl="${k}" aria-pressed="${pl===k}">${n}</button>`).join(''));$('ph').textContent=pl?`유리병 편지로 도착합니다. ${pn(pl)[2]}의 설정에서 아이 계정으로 로그인해 두어야 합니다.`:'';
-  set($('qk'),qks().map((x,i)=>!x?'':`<button type="button" id="q${i}" data-qk="${esc(x)}">${esc(x.replace(/ (?=\p{Extended_Pictographic}\S*$)/u,'\u00a0'))}</button>`).join(''));if(!busy)$('go').textContent=c.map(i=>FAM.nm(i)).join(', ')+(pl?'에게 유리병 띄우기':'에게 보내기');
+  $('tw').innerHTML=`<b>${esc(c.map(i=>FAM.nm(i)).join(', '))}</b>에게 ${pl?pn(pl)[1]+' 유리병으로 ':''}바로 갑니다.`;drawS();
+  const td=mine().filter(x=>FAM.place(x)===pl&&ago(x.made_at)<=0),did=b=>c.every(i=>td.some(x=>x.to_id===i&&x.body===b));
+  set($('qk'),qks().map((x,i)=>!x?'':`<button type="button" id="q${i}" data-qk="${esc(x)}">${esc(x.replace(/ (?=\p{Extended_Pictographic}\S*$)/u,'\u00a0'))}${did(x)?'<small>오늘 보냄</small>':''}</button>`).join(''));if(!busy)$('go').textContent=c.map(i=>FAM.nm(i)).join(', ')+(pl?'에게 유리병 띄우기':'에게 보내기');
   sentL()}
-function sentL(){const g=new Map();for(const x of FAM.list())if(x.from_id===who()){const k=x.made_at+FAM.place(x)+x.body;g.has(k)?g.get(k).push(x):g.set(k,[x])}const a=[...g.values()],v=more?a:a.slice(0,8);
-  set($('sent'),`<svg class="mc" viewBox="0 -14 72 70" aria-hidden="true">${pet('a')}</svg><h2>보낸 메시지</h2>`+(v.length?`<ul id="sl">${v.map(r=>{const i=r.map(x=>x.id).join();r.sort((x,y)=>FAM.nm(x.to_id)<FAM.nm(y.to_id)?-1:1);return `<li><p>${esc(r[0].body)}</p><div class="mt"><span>${FAM.when(r[0].made_at)}</span>${FAM.place(r[0])?`<span>${GL.replace('<svg','<svg class="fmt"')}${pn(FAM.place(r[0]))[1]} 유리병</span>`:''}${r.map(x=>`<span class="${x.read_at?'y':''}">${esc(FAM.nm(x.to_id))} ${x.heart?FAM.HT+'하트':x.read_at?'읽음':'아직 안 읽음'}</span>`).join('')}<button class="${ask===i?'s':''}" id="d${r[0].id}" data-del="${i}">${ask===i?'정말 지우기':'지우기'}</button></div></li>`}).join('')}</ul>${a.length>v.length?`<button class="btn q" id="more" data-more>지난 메시지 ${a.length-v.length}개 더 보기</button>`:''}`:'<p class="no">아직 보낸 메시지가 없습니다. 첫 마디를 건네 보세요.</p>'))}
+function sentL(){const g=new Map();for(const x of mine()){const k=x.made_at+FAM.place(x)+x.body;g.has(k)?g.get(k).push(x):g.set(k,[x])}if(!kids().some(k=>k.user_id===fl))fl='';const a=[...g.values()].filter(r=>!fl||r.some(x=>x.to_id===fl)),v=more?a:a.slice(0,8);
+  set($('sent'),`<svg class="mc" viewBox="0 -14 72 70" aria-hidden="true">${pet('a')}</svg><h2>보낸 메시지</h2>`+(kids().length>1?`<div class="seg" id="fl" role="group" aria-label="누구에게 보낸 메시지를 볼까요">${[['','모두'],...kids().map(k=>[k.user_id,k.name])].map(([i,n])=>`<button type="button" id="fl${i||'all'}" data-fl="${i}" aria-pressed="${fl===i}">${esc(n)}</button>`).join('')}</div>`:'')+(v.length?`<ul id="sl">${v.map(r=>{const i=r.map(x=>x.id).join();r.sort((x,y)=>FAM.nm(x.to_id)<FAM.nm(y.to_id)?-1:1);return `<li><p>${esc(r[0].body)}</p><div class="mt"><span>${FAM.when(r[0].made_at)}</span>${FAM.place(r[0])?`<span>${GL.replace('<svg','<svg class="fmt"')}${pn(FAM.place(r[0]))[1]} 유리병</span>`:''}${r.map(x=>`<span class="${x.read_at?'y':''}">${esc(FAM.nm(x.to_id))} ${x.heart?FAM.HT+'하트':x.read_at?'읽음':'아직 안 읽음'}</span>`).join('')}<span class="ac"><button id="r${r[0].id}" data-rw="${esc(r[0].body)}">다시 쓰기</button><button class="${ask===i?'s':''}" id="d${r[0].id}" data-del="${i}">${ask===i?'정말 지우기':'지우기'}</button></span></div></li>`}).join('')}</ul>${a.length>v.length?`<button class="btn q" id="more" data-more>지난 메시지 ${a.length-v.length}개 더 보기</button>`:''}`:`<p class="no">${fl?esc(FAM.nm(fl))+'에게 ':''}아직 보낸 메시지가 없습니다. 첫 마디를 건네 보세요.</p>`))}
 function toast(m,u){un=u||null;$('toast').innerHTML=`<span>${esc(m)}</span>${u?'<button data-un>취소하기</button>':''}`;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;un=null},8000)}
-async function send(b,own){if(busy)return;const t=tos(),n=t.map(i=>FAM.nm(i)).join(', '),p=pl;busy=true;$('er').textContent='';$('go').disabled=true;$('go').textContent=p?'띄우는 중':'보내는 중';for(const x of $('qk').children)x.disabled=true;
-  const r=await FAM.send(t,b,p);busy=false;$('go').disabled=false;for(const x of $('qk').children)x.disabled=false;draw();if(r.m)$('er').textContent='보내지 못했습니다. '+r.m;else{if(own)$('wt').value='';toast(p?`${n}에게 유리병을 띄웠습니다.`:n+'에게 보냈습니다.',r.ids)}}
+async function send(b,own,t=tos(),p=pl){if(busy)return;const n=t.map(i=>FAM.nm(i)).join(', ');rt=null;if(!rs(HK+who()))sawH();busy=true;$('er').textContent='';$('go').disabled=true;$('go').textContent=p?'띄우는 중':'보내는 중';for(const x of $('qk').children)x.disabled=true;
+  const r=await FAM.send(t,b,p);busy=false;$('go').disabled=false;for(const x of $('qk').children)x.disabled=false;draw();if(r.m){rt=own?null:[b,0,t,p];$('er').innerHTML=`${esc(n)}에게 보내지 못했습니다. ${esc(r.m)}${own?' 쓰던 글은 그대로 있습니다.':` <button type="button" data-rt>“${esc(b)}” 다시 보내기</button>`}`;$('er').scrollIntoView({block:'nearest'})}else{if(own&&$('wt').value.trim()===b)write('');toast(p?`${n}에게 유리병을 띄웠습니다.`:n+'에게 보냈습니다.',r.ids)}}
 const show=h=>{$('dlg').innerHTML=h+'<button class="btn q" data-x>닫기</button>';if(!$('dlg').open)$('dlg').showModal()};
 function acc(){const u=who();if(!u)return logF();show(`<h2 id="dh">계정</h2><p>${esc(FAM.me()?.name||'')} ${esc(TODO.st(u).email)}</p><button class="btn q" data-lg>다른 계정으로 로그인</button><button class="btn q" data-out>로그아웃</button>`)}
 function editQ(v){show(`<h2 id="dh">문구 고치기</h2><p>눌러서 바로 보내는 말입니다. 비워 두면 그 단추는 숨습니다.</p><form id="ef">${[0,1,2,3,4,5].map(i=>`<input id="e${i}" maxlength="40" aria-label="문구 ${i+1}" value="${esc(v[i]||'')}">`).join('')}<button class="btn">저장</button></form><button class="btn q" data-rq>처음 문구 불러오기</button>`)}
-function logF(){show(`<h2 id="dh">${RN} 로그인</h2><p>할 일 앱과 시간 관리 앱에서 쓰는 ${RN} 계정의 이메일과 비밀번호를 적으세요.</p><form id="lf"><label>이메일<input id="lm" type="email" required autocomplete="username"></label><label>비밀번호<input id="lp" type="password" required autocomplete="current-password"></label><p id="le" class="warn" role="alert"></p><button class="btn" id="lb">로그인</button></form>`);$('lm').focus()}
+function logF(){show(`<h2 id="dh">${RN} 로그인</h2><p>할 일 앱과 시간 관리 앱에서 쓰는 ${RN} 계정의 이메일과 비밀번호를 적으세요.</p><form id="lf"><label>이메일<input id="lm" type="email" required autocomplete="username"></label><label>비밀번호<input id="lp" type="password" required autocomplete="current-password"></label><button type="button" class="lk" data-pv aria-pressed="false"><span>비밀번호 보기</span></button><p id="le" class="warn" role="alert"></p><button class="btn" id="lb">로그인</button></form>`);$('lm').focus()}
+$('wt').addEventListener('input',()=>{ws(DK+who(),$('wt').value);count()});
+const toC=()=>$('cmp').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 document.addEventListener('submit',async e=>{e.preventDefault();
   if(e.target.id==='wf'){const b=$('wt').value.trim();b?send(b,1):$('wt').focus()}
   else if(e.target.id==='ef'){const v=[0,1,2,3,4,5].map(i=>$('e'+i).value.trim());if(!v.some(x=>x))return $('e0').focus();ws(QS+who(),JSON.stringify(v));$('dlg').close();draw();toast('문구를 저장했습니다.')}
@@ -270,8 +299,16 @@ document.addEventListener('submit',async e=>{e.preventDefault();
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;if(ask&&q.del!==ask){ask='';sentL()}
   if('to' in q){ws(TK+who(),q.to);draw()}
   else if('pl' in q){pl=q.pl;draw()}
-  else if(q.kd){ws(TK+who(),q.kd);draw();$('cmp').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});$('to'+q.kd).focus({preventScroll:true})}
+  else if(q.kd){ws(TK+who(),q.kd);draw();toC();$('to'+q.kd).focus({preventScroll:true})}
   else if(q.qk)send(q.qk);
+  else if('rt' in q){if(rt)send(...rt)}
+  else if('hk' in q){sawH();heartN(true)}
+  else if(q.sg){sg=sg===+q.sg?-1:+q.sg;drawS()}
+  /* 추천 말이나 지난 글을 채운다. 직접 쓴 글이 있으면 지우지 않고 아래에 잇는다 */
+  else if(q.sf||q.rw){const v=q.sf||q.rw,o=$('wt').value.trim(),own=o&&!SG.some(x=>x[1].includes(o))&&!mine().some(x=>x.body===o),z=own?o+'\n'+v:v;
+    if(z.length>200)return toast('글이 200자를 넘어 더 넣을 수 없습니다.');write(z);if(q.rw){$('wt').focus({preventScroll:true});$('wt').scrollIntoView({block:'center'})}}
+  else if('fl' in q){fl=q.fl;more=false;sentL()}
+  else if('pv' in q){const s=$('lp').type==='password';$('lp').type=s?'text':'password';b.setAttribute('aria-pressed',s);b.firstChild.textContent=s?'비밀번호 가리기':'비밀번호 보기'}
   else if('eq' in q)editQ(qks());
   else if('rq' in q)editQ(QK(josa(my())));
   else if(q.del){if(ask!==q.del){ask=q.del;return sentL()}ask='';b.disabled=true;const m=await FAM.del(q.del.split(','));sentL();toast(m?'지우지 못했습니다. '+m:'지웠습니다. 아이의 앱에서도 사라집니다.')}
@@ -281,11 +318,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if('lg' in q)logF();
   else if('re' in q){b.disabled=true;b.textContent='확인하는 중';await FAM.retry();delete $('note').dataset.h;draw()}
   else if('x' in q)$('dlg').close();
-  else if('out' in q){const u=who();TODO.logout(u);FAM.forget(u);ws(CK,'');cu=cur();TODO.use(cu);$('dlg').close();draw()}});
+  else if('out' in q){const u=who();TODO.logout(u);FAM.forget(u);try{localStorage.removeItem(DK+u)}catch(e){}ws(CK,'');cu=cur();TODO.use(cu);$('dlg').close();draw()}});
 $('bear').innerHTML=pet(RK==='mama'?'m':'p');cu=cur();TODO.use(who());FAM.start({get:who,cb:draw});draw();TODO.start(draw);setInterval(draw,60000);
 </script>
 <script>if('serviceWorker' in navigator){const w=navigator.serviceWorker,had=!!w.controller;let on=0;
-const go=()=>document.querySelector('dialog[open]')||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)?setTimeout(go,2000):location.reload();
+const go=()=>document.querySelector('dialog[open]')||busy||!$('toast').hidden||/INPUT|TEXTAREA/.test(document.activeElement?.tagName)?setTimeout(go,2000):location.reload();
 w.addEventListener('controllerchange',()=>{if(had&&!on){on=1;go()}});
 w.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}navigator.storage?.persist?.().catch(()=>{});</script>
 </body>
